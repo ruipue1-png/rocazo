@@ -1,0 +1,14 @@
+{
+  "name": "crm-e2e",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "description": "CRM propio para e-commerce: WhatsApp, correo, chat web y Mercado Libre con IA, conectado a Shopify.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "instalar": "node scripts/instalar.mjs",
+    "probar": "node scripts/probar.mjs",
+    "salud": "node scripts/salud.mjs",
+    "actualizar": "node scripts/actualizar.mjs"
+  }
+}

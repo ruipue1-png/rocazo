@@ -1,0 +1,43 @@
+Licencia de uso para alumnos de Modelo E2E
+
+Copyright (c) 2026 Modelo E2E (De E-commerce a Empresa). Todos los derechos reservados.
+
+Este repositorio es público para que los alumnos puedan copiarlo. Que se pueda ver
+no significa que cualquiera lo pueda usar: solo se puede usar con esta licencia.
+
+1. Quién puede usarlo
+
+   Solo las personas que son o fueron alumnas de Modelo E2E (De E-commerce a Empresa)
+   y sus equipos de trabajo.
+
+2. Qué está permitido
+
+   a. Copiar este repositorio e instalar el CRM para su propio negocio.
+   b. Modificarlo y adaptarlo a ese negocio.
+   c. Mantener esa copia en un repositorio privado propio.
+
+   Un alumno puede instalarlo en más de un negocio, siempre que todos sean suyos.
+
+3. Qué no está permitido
+
+   a. Venderlo, arrendarlo o cobrar por instalarlo, configurarlo o mantenerlo a terceros.
+   b. Publicar o compartir copias, completas o en partes, fuera de lo permitido en el punto 2.
+   c. Ofrecerlo como servicio a otros negocios (por ejemplo, como agencia o como software
+      por suscripción).
+   d. Usarlo, completo o en partes, en cursos, clases o materiales de otras personas o empresas.
+   e. Quitar o cambiar este aviso de licencia.
+
+4. Sin garantía y sin soporte
+
+   Se entrega tal como está, sin garantías de ningún tipo. Los titulares de Modelo E2E
+   no responden por daños, pérdidas, cobros de terceros (Supabase, Vercel, OpenRouter,
+   YCloud, Meta, Shopify u otros) ni por el uso que cada alumno le dé.
+   No incluye soporte: cada alumno usa sus propias cuentas, paga sus propios cobros y
+   resuelve sus dudas con la documentación del repositorio y con Claude.
+
+5. Fin de la licencia
+
+   Si se incumple esta licencia, el permiso termina y hay que dejar de usar el CRM y
+   borrar las copias.
+
+Para cualquier otro uso hay que pedir autorización por escrito a Modelo E2E.

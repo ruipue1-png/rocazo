@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM E2E · Guía del alumno</title>
+<meta name="claude:search" content="Guía oscura para alumnos de un curso de e-commerce: cómo funciona un CRM con IA, con un organigrama por capas y un recorrido animado de un mensaje, las seis piezas con su costo, los cuatro pasos para copiar la plantilla, lo que cuesta, la agenda de tres clases, el paso a paso para sacar cada llave con pantallazos, los prompts para copiar y las preguntas frecuentes. Parecida a un manual de instalación o a una guía de bienvenida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A0A0B;--side:#0B0B0D;--ink:#F5F4F0;--ink2:#D9D7D2;--mut:#8E8C88;--w:255,255,255;--line:rgba(var(--w),.07);--edge:rgba(var(--w),.12);--pu:#B54DFF;--pu2:#9F00FF;--bl:#6F86F0;--or:#FF7A45;--gr:#3ECF8E;--sh:#95BF47;--wh:#F5F4F0;--warn:#F5B544;--bad:#FF5A4E}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:0;background:radial-gradient(38vw 34vw at 14% 18%,rgba(159,0,255,.34),transparent 70%),radial-gradient(34vw 30vw at 90% 10%,rgba(59,90,218,.30),transparent 70%),radial-gradient(40vw 26vw at 60% 104%,rgba(255,78,0,.16),transparent 70%)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+
+.app{position:relative;z-index:1;display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:14px 0 14px 14px}
+.side nav{height:100%;background:var(--side);border:1px solid rgba(var(--w),.06);border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:2px;padding:24px 10px;overflow-y:auto}
+.brand{padding:0 14px 16px}
+.brand b{display:block;font-size:21px;font-weight:700;letter-spacing:.04em}
+.brand span{font-size:13px;color:var(--mut)}
+.side a{display:flex;align-items:center;gap:10px;min-height:42px;padding:8px 14px;border-radius:14px;text-decoration:none;color:#C9C7C2;font-size:14px;transition:background .2s,color .2s}
+.side a:hover{background:rgba(var(--w),.06);color:#fff}
+.side a[aria-current=true]{background:linear-gradient(135deg,var(--pu2),#7A2BFF);color:#fff;box-shadow:0 8px 24px rgba(159,0,255,.35)}
+.side a i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.6;flex:none}
+.side .foot{margin-top:auto;padding:14px;font-size:13px;color:#77746f}
+
+main{max-width:1180px;width:100%;margin:0 auto;padding:22px clamp(16px,3vw,40px) 64px}
+section{padding-top:clamp(36px,5vw,64px)}
+h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;font-weight:600;letter-spacing:-.03em;margin:8px 0 14px;max-width:18ch}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:0 0 10px;max-width:26ch}
+h3{font-size:17px;font-weight:600;margin:0}
+p{margin:0 0 12px}
+.sub{color:var(--ink2);font-size:17px;max-width:66ch}
+.lead{color:var(--mut);max-width:68ch;margin-bottom:20px}
+.tag{font-size:13px;color:var(--mut)}
+.c{background:rgba(var(--w),.055);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--edge);border-radius:24px;box-shadow:inset 0 1px 0 rgba(var(--w),.10),0 24px 48px rgba(0,0,0,.30);padding:20px;position:relative}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpis div{padding:16px 18px}
+.kpis b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:300;letter-spacing:-.03em;line-height:1}
+.kpis span{display:block;font-size:13px;color:var(--mut);margin-top:8px}
+
+/* organigrama */
+.mapa{margin-top:22px;padding:clamp(14px,2vw,24px)}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;margin-bottom:18px}
+.ctrl p{margin:0;font-size:16px;min-height:3.1em}
+.ctrl small{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:rgba(var(--w),.05)}
+.btn:hover{background:rgba(var(--w),.10)}
+.btn.pri{background:linear-gradient(135deg,var(--pu2),#7A2BFF);border-color:transparent;color:#fff}
+.org{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:0 18px}
+.pila{display:flex;flex-direction:column}
+.capa .ct{font-size:13px;color:var(--mut);margin:0 0 8px}
+.fila{display:grid;gap:10px}
+.f5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.f3{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);align-items:stretch}
+.n{--c:var(--wh);border:1px solid rgba(var(--w),.12);border-radius:18px;padding:12px 14px;background:rgba(var(--w),.035);transition:opacity .35s,border-color .35s,box-shadow .35s,background-color .35s;position:relative}
+.n::before{content:"";position:absolute;left:14px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.n b{display:block;font-weight:600;font-size:15px;padding-left:16px}
+.n span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.n.big b{font-size:17px}
+.n .sub2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.n .sub2 em,.chip{font-style:normal;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2);background:rgba(var(--w),.03)}
+.n.inner{margin-top:10px;padding:8px 12px;border-radius:12px}
+.n.inner::before{top:13px}
+.n.inner b{font-size:14px}
+.lk{display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;padding:10px 0;font-size:13px;color:var(--mut)}
+.lk span,.par span{transition:color .35s}
+.par{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;font-size:13px;color:var(--mut);text-align:center}
+.on{opacity:1!important}
+.n.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:0 0 0 1px var(--c),0 0 34px color-mix(in srgb,var(--c) 40%,transparent)}
+span.on{color:var(--ink)}
+.org.paso .n:not(.on){opacity:.42}
+.git{grid-row:1/-1;grid-column:2;display:flex;flex-direction:column;justify-content:center}
+.git .n{border-style:dashed}
+.git p{font-size:13px;color:var(--mut);margin:10px 4px 0}
+.equipo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.ej{font-size:13px;color:var(--mut);margin-top:12px}
+
+/* piezas */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pz{--c:var(--wh);display:flex;flex-direction:column;gap:10px}
+.pz::after{content:"";position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.8}
+.pz header{display:flex;align-items:center;gap:10px}
+.pz header i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent);flex:none}
+.pz .svc{font-size:13px;color:var(--mut)}
+.pz p{font-size:15px;color:var(--ink2);margin:0}
+.pz dl{margin:0;display:grid;gap:8px;font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.pz dt{color:var(--mut);font-size:13px}
+.pz dd{margin:0}
+
+/* dos columnas */
+.dos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-top:6px}
+.nota{border-color:color-mix(in srgb,var(--pu) 45%,transparent)}
+.nota h3{margin-bottom:8px}
+.nota p{font-size:15px;color:var(--ink2)}
+
+/* tabla cuentas */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:500;color:var(--mut);font-size:13px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.tot div{padding:16px 18px}
+.tot b{display:block;font-size:32px;font-weight:300;letter-spacing:-.03em;line-height:1.1}
+.tot span{font-size:13px;color:var(--mut)}
+.previa{margin-top:14px}
+.previa ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--ink2)}
+
+/* clases */
+.tl{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.tl .r{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 16px;padding:12px 14px;border-radius:16px;background:rgba(var(--w),.025);border:1px solid transparent}
+.tl .r:hover{border-color:var(--edge)}
+.tl .m{font-size:14px;color:var(--mut);padding-top:1px}
+.tl h3{font-size:16px}
+.tl p{font-size:14px;color:var(--ink2);margin:2px 0 8px}
+.tl u{grid-column:2;display:block;height:6px;border-radius:6px;background:rgba(var(--w),.07);position:relative;text-decoration:none}
+.tl u i{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--pu2),var(--pu))}
+.clases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.clases .c>p{color:var(--mut);font-size:14px}
+
+/* prompts */
+.pr{display:grid;gap:14px}
+.pr .c header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pr .c header span{font-size:13px;color:var(--mut);display:block}
+pre{margin:0;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:16px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;color:var(--ink2)}
+.pr2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pr2 pre{font-size:13px}
+
+/* dudas */
+.capas3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.capas3 .c b{display:block;font-size:15px;margin-bottom:4px}
+.capas3 .c span{font-size:14px;color:var(--ink2)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.faq div{padding:14px 16px;border-radius:16px;background:rgba(var(--w),.03);border:1px solid var(--line)}
+.faq b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.faq span{font-size:14px;color:var(--ink2)}
+
+/* pendientes */
+.pend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;counter-reset:p}
+.pend li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:14px 16px;border-radius:18px;border:1px solid rgba(var(--w),.1);background:rgba(var(--w),.03)}
+.pend li::before{content:counter(p);grid-row:1/3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:color-mix(in srgb,var(--pu) 22%,transparent);color:#fff}
+.pend b{font-weight:500;font-size:15px}
+.pend span{font-size:14px;color:var(--mut)}
+footer{margin-top:48px;font-size:13px;color:var(--mut);max-width:80ch}
+footer a{color:var(--ink2)}
+
+@media(max-width:1100px){.grid3,.pr2,.capas3{grid-template-columns:repeat(2,minmax(0,1fr))}.f5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+.app{grid-template-columns:1fr}
+.side{position:sticky;top:0;height:auto;padding:8px;z-index:5;background:var(--bg)}
+.side nav{flex-direction:row;overflow-x:auto;padding:6px;border-radius:18px;height:auto;scrollbar-width:none}
+.side a{flex:none;white-space:nowrap;min-height:40px}
+.brand,.side .foot,.side a i{display:none}
+html{scroll-padding-top:76px}
+.org{grid-template-columns:1fr}
+.git{grid-row:auto;grid-column:1;margin-top:14px}
+.dos,.clases,.faq,.pend,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dos,.clases{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+.grid3,.pr2,.capas3,.faq,.pend,.tot{grid-template-columns:1fr}
+.f5{grid-template-columns:repeat(2,minmax(0,1fr))}
+.f3{grid-template-columns:1fr}
+.par{flex-direction:row;justify-content:center;gap:16px;padding:6px 0}
+.ctrl{grid-template-columns:1fr;position:sticky;top:64px;z-index:3;background:rgba(14,14,16,.94);border:1px solid var(--edge);border-radius:18px;padding:12px;margin:-4px -4px 16px}
+.ctrl p{min-height:0;font-size:15px}
+.bar{grid-template-columns:78px minmax(0,1fr) 48px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mut);font-weight:400;font-size:13px}.stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* versión alumnos */
+.pend.uno{grid-template-columns:1fr}
+.repo{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px;border-color:color-mix(in srgb,var(--pu) 45%,transparent)}
+.repo small{display:block;font-size:13px;color:var(--mut)}
+.repo b{font-size:clamp(17px,2vw,22px);font-weight:600;overflow-wrap:anywhere}
+.repo a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.nota ul{margin:8px 0 0;padding-left:18px;display:grid;gap:10px;color:var(--ink2);font-size:15px}
+.nota ul b{color:var(--ink);font-weight:600}
+.demo{margin-top:14px;font-size:14px;color:var(--mut)}
+.demo code{color:var(--ink2)}
+/* llaves */
+.regla{border-color:color-mix(in srgb,var(--warn) 55%,transparent);margin-bottom:14px}
+.regla h3{margin-bottom:8px}.regla p{font-size:15px;color:var(--ink2)}.regla p b{color:var(--warn);font-weight:600}.regla p:last-child{margin:0}
+.llaves{display:grid;gap:14px}
+.llave{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.llave.sin{grid-template-columns:1fr}
+.llave header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.llave header em{font-style:normal;font-size:13px;color:var(--mut)}
+.nn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:linear-gradient(135deg,var(--pu2),#7A2BFF);color:#fff;flex:none}
+.llave.fin .nn{background:var(--gr);color:#0A0A0B}
+.llave ol{margin:0;padding-left:20px;display:grid;gap:7px;color:var(--ink2);font-size:15px}
+.llave ol b,.pega b{color:var(--ink);font-weight:600}
+.pega{margin:12px 0 0;font-size:14px;color:var(--mut)}
+.fotos{display:grid;gap:12px}
+.fotos.dos-f{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+.fotos figure{margin:0}
+.fotos img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--edge);cursor:zoom-in;background:#111}
+.fotos figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.fotos figcaption b{color:var(--ink2);font-weight:600}
+dialog.zoom{max-width:min(96vw,1500px);width:auto;padding:0;border:1px solid var(--edge);border-radius:16px;background:#000}
+dialog.zoom::backdrop{background:rgba(0,0,0,.8)}
+dialog.zoom img{display:block;max-width:100%;max-height:90vh;cursor:zoom-out}
+.clases .c:first-child{grid-column:1/-1}
+@media(max-width:900px){.llave,.fotos.dos-f{grid-template-columns:1fr}}
+.ir{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ir a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:rgba(var(--w),.06);text-decoration:none;font-size:14px;color:var(--ink)}
+.ir a:hover{background:rgba(var(--w),.12)}
+.ir a.pri{background:linear-gradient(135deg,var(--pu2),#7A2BFF);border-color:transparent;color:#fff}
+.previa a{color:var(--ink)}
+.llave.extra{border-style:dashed}
+.llave.extra .nn{background:rgba(var(--w),.14);color:var(--ink)}
+.llave code{word-break:break-all}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<nav aria-label="Secciones">
+<div class="brand"><b>CRM E2E</b><span>Guía del alumno</span></div>
+<a href="#como-funciona"><i></i>Cómo funciona</a>
+<a href="#piezas"><i></i>Las seis piezas</a>
+<a href="#tu-copia"><i></i>Tu copia</a>
+<a href="#necesitas"><i></i>Lo que necesitas</a>
+<a href="#llaves"><i></i>Tus llaves</a>
+<a href="#clases"><i></i>Las tres clases</a>
+<a href="#prompts"><i></i>Los prompts</a>
+<a href="#dudas"><i></i>Si algo falla</a>
+<div class="foot">Modelo E2E · diciembre de 2026</div>
+</nav>
+</aside>
+
+<main>
+<section id="como-funciona" style="padding-top:12px">
+<span class="tag">Modelo E2E · De e-commerce a empresa</span>
+<h1>Tu propio CRM con IA, en tres clases</h1>
+<p class="sub">Un agente que responde y vende por WhatsApp, correo, chat web y Mercado Libre, y flujos que hacen la recompra solos con los pedidos de Shopify. No lo construyes desde cero: copias la plantilla y Claude la instala contigo.</p>
+
+<div class="kpis">
+<div class="c"><b>6</b><span>piezas, cada una con una sola tarea</span></div>
+<div class="c"><b>~1 min</b><span>lo que tarda ./instalar en un proyecto vacío (medido)</span></div>
+<div class="c"><b>3 × 60</b><span>minutos de clase: llaves, instalación y ventas</span></div>
+<div class="c"><b>US$30</b><span>para empezar: Claude Pro y saldo de IA</span></div>
+</div>
+
+<div class="c mapa">
+<div class="ctrl">
+<div><small id="num">Paso 1 de 9</small><p id="cap" aria-live="polite">Camila le escribe a tu WhatsApp.</p></div>
+<div class="btns">
+<button class="btn" id="ant" type="button" aria-label="Paso anterior">Anterior</button>
+<button class="btn" id="sig" type="button">Siguiente</button>
+<button class="btn pri" id="play" type="button">Ver recorrido</button>
+</div>
+</div>
+
+<div class="org paso" id="org" role="img" aria-label="Organigrama del CRM: los canales llegan al motor de Supabase, que consulta al cerebro de OpenRouter, guarda todo en la memoria de Supabase y muestra las conversaciones en las pantallas de Vercel. GitHub guarda el código y publica las funciones y las pantallas.">
+<div class="pila">
+<div class="capa">
+<p class="ct">Canales · donde está tu cliente</p>
+<div class="fila f5">
+<div class="n" id="n-wa" style="--c:var(--or)"><b>WhatsApp</b><span>YCloud · coexistencia</span></div>
+<div class="n" id="n-co" style="--c:var(--or)"><b>Correo</b><span>Gmail de soporte</span></div>
+<div class="n" id="n-web" style="--c:var(--or)"><b>Chat web</b><span>burbuja en tu tienda</span></div>
+<div class="n" id="n-ml" style="--c:var(--or)"><b>Mercado Libre</b><span>preguntas</span></div>
+<div class="n" id="n-sh" style="--c:var(--sh)"><b>Shopify</b><span>pedidos · carritos · stock</span></div>
+</div>
+</div>
+<div class="lk"><span id="lk-in">↓ webhook: llegó un mensaje o un pedido</span><span id="lk-out">↑ respuesta por el mismo canal</span></div>
+<div class="fila f3">
+<div class="n big" id="n-motor" style="--c:var(--gr)"><b>Motor</b><span>Supabase Edge Functions · recibe, decide y envía</span>
+<div class="n inner" id="n-reloj" style="--c:var(--gr)"><b>Relojes</b><span>pg_cron · flujos y salud</span></div>
+</div>
+<div class="par"><span id="lk-ia">→ conversación, ficha y conocimiento</span><span>← respuesta y herramientas</span></div>
+<div class="n big" id="n-cerebro" style="--c:var(--pu)"><b>Cerebro</b><span>OpenRouter → Claude Haiku 5.5</span>
+<div class="sub2"><em>buscar producto</em><em>armar carrito</em><em>ver pedido</em><em>derivar</em></div>
+</div>
+</div>
+<div class="lk"><span id="lk-save">↓ guarda todo antes de responder</span></div>
+<div class="n big" id="n-mem" style="--c:var(--gr)"><b>Memoria</b><span>Supabase Postgres · 13 tablas</span>
+<div class="sub2"><em>contactos</em><em>conversaciones</em><em>mensajes</em><em>pedidos</em><em>flujos</em><em>conocimiento</em><em>registro de la IA</em></div>
+</div>
+<div class="lk"><span id="lk-live">↕ lee y escribe en vivo</span></div>
+<div class="equipo">
+<div class="n big" id="n-pan" style="--c:var(--wh)"><b>Pantallas</b><span>Vercel · bandeja, contactos, flujos, conocimiento, salud</span></div>
+<span class="chip">→ tu equipo, también desde el celular</span>
+</div>
+</div>
+<div class="git">
+<div class="n" id="n-git" style="--c:var(--bl)"><b>Código</b><span>GitHub + Claude Code</span></div>
+<p>Claude cambia el código, GitHub guarda cada versión y la publica en el motor y en las pantallas.</p>
+</div>
+</div>
+<p class="ej">Camila y su pregunta son un ejemplo.</p>
+</div>
+</section>
+
+<section id="piezas">
+<h2>Seis piezas, cada una con una sola tarea</h2>
+<p class="lead">Cada tarjeta dice qué hace la pieza, cuánto cuesta y qué viene ya resuelto en la plantilla. Son lecciones de un CRM que lleva meses atendiendo ventas reales.</p>
+<div class="grid3" id="pzs"></div>
+</section>
+
+<section id="tu-copia">
+<h2>Tu copia, en cuatro pasos</h2>
+<p class="lead">La plantilla está en GitHub. Cada alumno saca su propia copia: lo que cambies en la tuya no le afecta a nadie más.</p>
+<div class="c repo">
+<div><small>La plantilla</small><b>github.com/alexander-hub30/plantilla-crm-e2e</b></div>
+<a class="btn pri" href="https://github.com/alexander-hub30/plantilla-crm-e2e">Abrir en GitHub</a>
+</div>
+<div class="dos">
+<div class="c">
+<ol class="pend uno" id="pasos"></ol>
+<div class="fotos dos-f">
+<figure><img src="img/github-1-usar-plantilla.jpg" alt="Página de la plantilla en GitHub con el botón Use this template marcado en rojo" loading="lazy"><figcaption>En la plantilla: <b>Use this template</b> → Create a new repository.</figcaption></figure>
+<figure><img src="img/github-2-copia-privada.jpg" alt="Formulario de repositorio nuevo con el nombre mi-crm y la opción Private marcada" loading="lazy"><figcaption>Ponle un nombre (por ejemplo, mi-crm), elige <b>Private</b> y aprieta Create repository.</figcaption></figure>
+</div>
+<p class="demo">¿Quieres verlo antes de instalar? En tu copia, abre <code>pantallas/index.html#demo</code> en el navegador: es el CRM con datos de ejemplo.</p>
+</div>
+<div class="c nota">
+<h3>Antes de empezar: esto es tuyo</h3>
+<ul>
+<li><b>Tus cuentas, tus cobros.</b> Nada de tu CRM pasa por servidores de otra persona.</li>
+<li><b>Sin soporte personal.</b> Tu soporte es Claude: la plantilla trae las instrucciones y las preguntas frecuentes para que te guíe, revise y arregle.</li>
+<li><b>Solo para alumnos de Modelo E2E.</b> Úsala y cámbiala para tu propio negocio. No se puede vender, revender ni ofrecer como servicio a otros (está en el archivo LICENSE).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="necesitas">
+<h2>Lo que necesitas</h2>
+<p class="lead">Precios aproximados a diciembre de 2026. Cambian seguido: revísalos al crear cada cuenta.</p>
+<div class="c scroll">
+<table class="stack">
+<thead><tr><th>Cuenta</th><th>Para qué</th><th>Para empezar</th><th>En producción</th></tr></thead>
+<tbody id="acc"></tbody>
+</table>
+</div>
+<div class="tot">
+<div class="c"><b>~US$30</b><span>para aprender: Claude Pro y US$10 de saldo de IA; lo demás en plan gratis</span></div>
+<div class="c"><b>~US$65 al mes</b><span>con el número real: Claude Pro, Supabase Pro y Vercel Pro, más los mensajes de Meta y la IA según uso</span></div>
+</div>
+<div class="c previa">
+<h3>Tarea antes de la clase 1 (unos 15 minutos)</h3>
+<ol>
+<li>Elegir <b>un solo correo</b> para todas las cuentas del CRM.</li>
+<li>Crear tu cuenta de GitHub con ese correo (<a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>) y mandárnoslo: con él te invitamos a la plantilla.</li>
+<li>Contratar Claude Pro e instalar la app de Claude en tu computador (<a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>). Claude Code viene adentro.</li>
+<li>Tener WhatsApp Business en el celular con el número que vas a conectar, y ser dueño o administrador de tu tienda de Shopify.</li>
+<li>Tener a mano una tarjeta: OpenRouter pide US$10 de saldo.</li>
+</ol>
+</div>
+</section>
+
+<section id="llaves">
+<h2>Clase 1 paso a paso: tus llaves</h2>
+<p class="lead">Cada cuenta te da una llave: un código que deja que tu CRM la use. En la clase 1 creas las cinco cuentas y sacas las llaves de a una. La de Gmail, al final, es opcional y se usa en la clase 3. Claude te las va pidiendo con el Prompt 1 y las guarda en <code>.env.local</code>, un archivo de tu computador que nunca se sube a GitHub.</p>
+<div class="c regla">
+<div><h3>Dos reglas antes de empezar</h3>
+<p><b>Usa el mismo correo en todas las cuentas.</b> Así encuentras todo en un lugar, recuperas cualquier acceso y los cobros te llegan juntos.</p>
+<p><b>Una llave es como una contraseña.</b> Solo se la pegas a Claude. No la mandes por WhatsApp, no la subas a GitHub y no la muestres en una grabación. Si se te escapa una, bórrala en esa cuenta y crea otra.</p></div>
+</div>
+<div class="llaves">
+
+<article class="c llave">
+<div>
+<header><span class="nn">1</span><h3>Supabase</h3><em>memoria y motor · 8 min</em></header>
+<p class="ir"><a class="pri" href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noopener">Crear cuenta en Supabase ↗</a><a href="https://supabase.com/dashboard/projects" target="_blank" rel="noopener">Mis proyectos ↗</a></p>
+<ol>
+<li>Entra a supabase.com, aprieta <b>Start your project</b> y crea la cuenta con tu correo de siempre.</li>
+<li>Aprieta <b>New project</b>.</li>
+<li>Ponle un nombre, aprieta <b>Generate a password</b> y guarda esa contraseña. Región: <b>Americas</b>. Aprieta Create.</li>
+<li>Espera unos 2 minutos a que se cree. Después: engranaje de <b>Project Settings</b> → General → <b>Project ID</b> → Copy.</li>
+<li>Cuando Claude te pida conectar Supabase, se abre el navegador: aprieta <b>Authorize</b>.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>el Project ID</b> y <b>la contraseña</b> del paso 3.</p>
+<p class="pega">Plan gratis para aprender. Antes de conectar tu número real, pasa a Pro (US$25 al mes).</p>
+</div>
+<div class="fotos">
+<figure><img src="img/supabase-1-proyecto-nuevo.jpg" alt="Lista de proyectos de Supabase con el botón New project marcado" loading="lazy"><figcaption>Paso 2: New project.</figcaption></figure>
+<figure><img src="img/supabase-2-formulario.jpg" alt="Formulario de proyecto nuevo con nombre, contraseña y región marcados" loading="lazy"><figcaption>Paso 3: nombre, contraseña y región.</figcaption></figure>
+<figure><img src="img/supabase-3-codigo-proyecto.jpg" alt="Ajustes del proyecto con el Project ID marcado" loading="lazy"><figcaption>Paso 4: el Project ID.</figcaption></figure>
+</div>
+</article>
+
+<article class="c llave">
+<div>
+<header><span class="nn">2</span><h3>Vercel</h3><em>pantallas · 3 min</em></header>
+<p class="ir"><a class="pri" href="https://vercel.com/signup" target="_blank" rel="noopener">Crear cuenta en Vercel ↗</a><a href="https://vercel.com/account/settings/tokens" target="_blank" rel="noopener">Tokens ↗</a></p>
+<ol>
+<li>Entra a vercel.com y aprieta <b>Sign Up</b>. Elige el plan <b>Hobby</b> y entra con tu correo de siempre.</li>
+<li>Cuando Claude te pida conectar Vercel, se abre el navegador: aprieta <b>Confirm</b>.</li>
+<li>Si prefieres una llave: tu cuenta → <b>Tokens</b> → <b>Create Token</b>.</li>
+<li>No actives add-ons: las pantallas no los necesitan y suben la cuenta.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>nada</b> si conectaste por el navegador, o el token del paso 3.</p>
+</div>
+<div class="fotos">
+<figure><img src="img/vercel-1-token.jpg" alt="Página de tokens de Vercel con el botón Create Token marcado" loading="lazy"><figcaption>Paso 3, solo si prefieres llave: Create Token.</figcaption></figure>
+</div>
+</article>
+
+<article class="c llave">
+<div>
+<header><span class="nn">3</span><h3>OpenRouter</h3><em>la IA · 5 min</em></header>
+<p class="ir"><a class="pri" href="https://openrouter.ai/sign-up" target="_blank" rel="noopener">Crear cuenta en OpenRouter ↗</a><a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener">Cargar saldo ↗</a><a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">Crear la llave ↗</a></p>
+<ol>
+<li>Entra a openrouter.ai y aprieta <b>Sign up</b> con tu correo de siempre.</li>
+<li>Menú de tu cuenta → <b>Credits</b> → <b>Add credits</b>: carga US$10.</li>
+<li>En <b>Auto Top-Up</b> aprieta <b>Manage</b> y actívalo. Sin saldo, la IA se calla.</li>
+<li>Menú de la izquierda → <b>Keys</b> → <b>New key</b>. Nombre: CRM. Copia la llave apenas aparece: se muestra una sola vez.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>la llave</b> (empieza con sk-or-).</p>
+</div>
+<div class="fotos">
+<figure><img src="img/openrouter-1-saldo.jpg" alt="Página Credits de OpenRouter con Add credits y Manage de Auto Top-Up marcados" loading="lazy"><figcaption>Pasos 2 y 3: saldo y recarga automática.</figcaption></figure>
+<figure><img src="img/openrouter-2-llave.jpg" alt="Página Keys de OpenRouter con Keys y New key marcados" loading="lazy"><figcaption>Paso 4: Keys → New key.</figcaption></figure>
+</div>
+</article>
+
+<article class="c llave">
+<div>
+<header><span class="nn">4</span><h3>YCloud</h3><em>WhatsApp · 12 min</em></header>
+<p class="ir"><a class="pri" href="https://www.ycloud.com/console/" target="_blank" rel="noopener">Crear cuenta en YCloud ↗</a><a href="https://www.ycloud.com/console/#/app/dashboard/account?acc.tab=app" target="_blank" rel="noopener">Conectar mi número ↗</a><a href="https://www.ycloud.com/console/#/app/developers/apikey" target="_blank" rel="noopener">Mi llave ↗</a></p>
+<ol>
+<li>Entra a ycloud.com y aprieta <b>Regístrate gratis</b> con tu correo de siempre.</li>
+<li>Conecta tu número: <b>Channels</b> → <b>WhatsApp accounts</b> → <b>Create Channel</b>, y elige conectar tu <b>WhatsApp Business App (coexistencia)</b>. Escaneas un código desde WhatsApp Business en el celular y sigues usando la app como siempre.</li>
+<li>Carga saldo con <b>Top up</b> para los mensajes de Meta.</li>
+<li>En la portada, <b>View and Manage API Key</b> → <b>Manage</b>. Ahí aprietas el ojo y copias la llave.</li>
+<li>La sección <b>Webhooks</b> no la tocas: el instalador la configura solo.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>la API key</b> y tu número con <b>+56</b>. Si Meta se demora con el número, sigue con Shopify y vuelve al final.</p>
+</div>
+<div class="fotos">
+<figure><img src="img/ycloud-2-conectar-numero.jpg" alt="Página WhatsApp accounts de YCloud con Create Channel marcado" loading="lazy"><figcaption>Paso 2: Create Channel para conectar tu número.</figcaption></figure>
+<figure><img src="img/ycloud-1-inicio.jpg" alt="Portada de YCloud con Top up y Manage de la API Key marcados" loading="lazy"><figcaption>Pasos 3 y 4: Top up y Manage de la API Key.</figcaption></figure>
+<figure><img src="img/ycloud-3-llave.jpg" alt="Página API key de YCloud con la llave marcada" loading="lazy"><figcaption>Paso 4: el ojo muestra la llave para copiarla.</figcaption></figure>
+</div>
+</article>
+
+<article class="c llave">
+<div>
+<header><span class="nn">5</span><h3>Shopify</h3><em>pedidos y carritos · 12 min</em></header>
+<p class="ir"><a class="pri" href="https://dev.shopify.com/dashboard" target="_blank" rel="noopener">Abrir el Dev Dashboard de Shopify ↗</a></p>
+<ol>
+<li>Entra a dev.shopify.com con la cuenta dueña de tu tienda → <b>Apps</b> → <b>Crear app</b>. Nombre: CRM.</li>
+<li>En la versión de la app, en <b>Alcances</b>, escribe: <code>read_products,read_inventory,read_orders,read_customers</code></li>
+<li>Pide acceso a <b>datos protegidos del cliente</b> (nombre, correo, teléfono y dirección). Sin eso no llegan los teléfonos.</li>
+<li>Publica la versión e <b>instala la app en tu tienda</b>.</li>
+<li>En el <b>Panel general</b> de la app, en <b>Credenciales</b>, copia el <b>ID de cliente</b> y el <b>Secreto del cliente</b>.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>ID de cliente</b>, <b>Secreto del cliente</b> y tu dominio <b>.myshopify.com</b> (Admin → Configuración → Dominios).</p>
+</div>
+<div class="fotos">
+<figure><img src="img/shopify-1-crear-app.jpg" alt="Dev Dashboard de Shopify con Apps y Crear app marcados" loading="lazy"><figcaption>Paso 1: Apps → Crear app.</figcaption></figure>
+<figure><img src="img/shopify-2-permisos.jpg" alt="Formulario de versión de la app con el campo Alcances marcado" loading="lazy"><figcaption>Paso 2: los 4 permisos van en Alcances.</figcaption></figure>
+<figure><img src="img/shopify-3-credenciales.jpg" alt="Panel general de la app con Credenciales marcado" loading="lazy"><figcaption>Paso 5: ID de cliente y Secreto del cliente.</figcaption></figure>
+</div>
+</article>
+
+<article class="c llave sin fin">
+<div>
+<header><span class="nn">✓</span><h3>La revisión</h3><em>2 min</em></header>
+<p>Al final, Claude te muestra la lista: qué llaves están y cuáles faltan, sin mostrar ninguna. Lo que quede pendiente lo terminas antes de la clase 2. Con todas las llaves listas, la clase 2 parte instalando.</p>
+</div>
+</article>
+
+
+<article class="c llave extra">
+<div>
+<header><span class="nn">+</span><h3>Gmail</h3><em>opcional · se usa en la clase 3 · 15 min</em></header>
+<p class="ir"><a class="pri" href="https://console.cloud.google.com/" target="_blank" rel="noopener">Abrir Google Cloud ↗</a><a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener">Gmail API ↗</a><a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">Publicar la app ↗</a><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credenciales ↗</a><a href="https://developers.google.com/oauthplayground/" target="_blank" rel="noopener">OAuth Playground ↗</a></p>
+<ol>
+<li>Entra a Google Cloud con el <b>Gmail de soporte</b>, el que atiende a tus clientes. La primera vez eliges <b>País</b> y aceptas las condiciones. No aprietes <b>Comenzar gratis</b>: no hace falta tarjeta.</li>
+<li>Arriba, <b>Selecciona un proyecto</b> → <b>Proyecto nuevo</b>. Nombre: CRM.</li>
+<li>Abre <b>Gmail API</b> y aprieta <b>Habilitar</b>.</li>
+<li>En <b>Google Auth Platform</b> completa la información de la marca (nombre CRM y tu correo). Si tu correo es @gmail.com, en <b>Público</b> aprieta <b>Publicar app</b>: si queda en Prueba, la conexión se corta cada 7 días. Si es de Google Workspace, elige <b>Interno</b>.</li>
+<li><b>Credenciales</b> → <b>Crear credenciales</b> → <b>ID de cliente de OAuth</b> → <b>Aplicación web</b>. En los URI de redireccionamiento pega <code>https://developers.google.com/oauthplayground</code>. Copia el <b>ID de cliente</b> y el <b>Secreto</b>.</li>
+<li>En el <b>OAuth Playground</b>, aprieta el engranaje, marca <b>Use your own OAuth credentials</b> y pega las dos. En <b>Input your own scopes</b> pega:<br><code>https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send</code></li>
+<li><b>Authorize APIs</b> → entra con el Gmail de soporte. Si Google avisa que la app no está verificada: <b>Configuración avanzada</b> → <b>Ir a CRM</b>, porque es tu propia app. Luego <b>Exchange authorization code for tokens</b> y copia el <b>Refresh token</b>.</li>
+</ol>
+<p class="pega">Le pegas a Claude: <b>ID de cliente</b>, <b>Secreto</b> y <b>Refresh token</b>. Si no la sacas antes, la sacan juntos en la clase 3 con el Prompt 3.</p>
+</div>
+<div class="fotos">
+<figure><img src="img/gmail-1-bienvenida.jpg" alt="Bienvenida de Google Cloud con País y Condiciones del Servicio marcados" loading="lazy"><figcaption>Paso 1: la primera vez, País y condiciones.</figcaption></figure>
+<figure><img src="img/gmail-4-publicar.jpg" alt="Página Público de Google Auth Platform con Publicar app marcado" loading="lazy"><figcaption>Paso 4: Publicar app si tu correo es @gmail.com.</figcaption></figure>
+<figure><img src="img/gmail-2-credenciales.jpg" alt="Menú Crear credenciales con ID de cliente de OAuth marcado" loading="lazy"><figcaption>Paso 5: Crear credenciales → ID de cliente de OAuth.</figcaption></figure>
+<figure><img src="img/gmail-3-playground.jpg" alt="OAuth Playground con Use your own OAuth credentials y el campo de permisos marcados" loading="lazy"><figcaption>Pasos 6 y 7: tus credenciales y los dos permisos.</figcaption></figure>
+</div>
+</article>
+</div>
+<p class="demo">Pantallazos de diciembre de 2026. Las páginas cambian seguido: si un botón no aparece donde dice, pregúntale a Claude.</p>
+</section>
+
+<section id="clases">
+<h2>Tres clases de una hora</h2>
+<p class="lead">La primera junta tus llaves. La segunda deja tu CRM vivo y respondiendo. La tercera lo conecta a tus ventas para que haga la recompra solo.</p>
+<div class="clases">
+<div class="c"><h3>Clase 1 · Tus cuentas y tus llaves</h3><p>Terminas con todas las llaves guardadas en tu copia, listas para instalar.</p><div class="tl" id="c1"></div></div>
+<div class="c"><h3>Clase 2 · Tu CRM vivo con WhatsApp e IA</h3><p>Terminas con el agente respondiendo en tu celular.</p><div class="tl" id="c2"></div></div>
+<div class="c"><h3>Clase 3 · Que venda solo</h3><p>Terminas con los flujos de recompra probados en modo prueba.</p><div class="tl" id="c3"></div></div>
+</div>
+</section>
+
+<section id="prompts">
+<h2>Un prompt por clase, y tres para el día a día</h2>
+<p class="lead">Se pegan en Claude Code, abierto dentro de la carpeta de tu copia. Completa las líneas de "Mi negocio" antes de pegar el primero.</p>
+<div class="pr">
+<div class="c"><header><div><h3>Prompt 1 · Clase 1</h3><span>Baja tu copia y junta tus llaves, cuenta por cuenta</span></div><button class="btn" type="button" data-copy="p1">Copiar</button></header>
+<pre id="p1">Hola Claude. Hoy vamos a juntar las llaves de mi CRM E2E, cuenta por cuenta. Todavía no instales el CRM: eso es en la clase 2.
+
+1. Revisa que tenga Git, Node y GitHub CLI, e instala lo que falte.
+2. Conéctate a mi GitHub (avísame cuando se abra el navegador) y baja mi copia privada en esta carpeta: (link de mi copia).
+3. Lee CLAUDE.md y docs/CUENTAS.md. Crea .env.local a partir de .env.ejemplo y revisa que nunca se suba a GitHub.
+4. Guíame en este orden: datos de mi negocio, Supabase, Vercel, OpenRouter, YCloud y Shopify. En cada cuenta dime qué apretar, clic por clic, y espera a que te pegue la llave.
+5. Guarda cada llave en .env.local y confírmame con un ✓, sin volver a escribirla en el chat.
+6. Si una cuenta se demora (por ejemplo, Meta con el número), pasa a la siguiente y volvemos al final.
+7. Al terminar, muéstrame qué llaves están y cuáles faltan, sin mostrar ninguna.
+
+Mi negocio:
+- Nombre:
+- Correo (el mismo de todas las cuentas):
+- Link de la tienda:
+- Mi celular para pruebas (con +56):</pre></div>
+
+<div class="c"><header><div><h3>Prompt 2 · Clase 2</h3><span>Instala la base, las pantallas, WhatsApp, el agente y Shopify</span></div><button class="btn" type="button" data-copy="p2">Copiar</button></header>
+<pre id="p2">Sigamos con mi CRM E2E. Las llaves ya están en .env.local.
+
+1. Lee CLAUDE.md, PLANO.md y docs/ESTADO.md antes de hacer nada. Ahí está todo: no improvises la arquitectura.
+2. Revisa que tenga Supabase CLI y Vercel CLI, e instala lo que falte.
+3. Corre ./instalar. Si una llave falta o falla, dime cuál y cómo arreglarla, y vuelve a correrlo: se puede correr las veces que haga falta.
+4. Confirma que YCloud quedó conectado (el instalador crea el webhook solo) y corre ./probar.
+5. Prueba conmigo: le escribo al número desde mi celular y me muestras que llegó a la bandeja y que el agente respondió.
+6. Arma el conocimiento de mi negocio: hazme de a una las preguntas que necesites (qué vendo, envíos, cambios y devoluciones, horario, tono, qué no debe decir nunca) y escribe los documentos. Los precios no: esos salen de Shopify.
+7. Revisa Shopify: que pedidos, clientes y carritos entren solos, y que el agente pueda buscar productos y armar carritos.
+8. Actualiza docs/ESTADO.md y dame un resumen: qué quedó funcionando, los links y qué falta.</pre></div>
+
+<div class="c"><header><div><h3>Prompt 3 · Clase 3</h3><span>Flujos, correo, chat web, Mercado Libre y salud</span></div><button class="btn" type="button" data-copy="p3">Copiar</button></header>
+<pre id="p3">Sigamos con mi CRM E2E. Lee CLAUDE.md, PLANO.md y docs/ESTADO.md.
+
+Activa estas partes en este orden y prueba cada una antes de pasar a la siguiente:
+1. Flujos: bienvenida, carrito abandonado, postventa día 3 y recompra día 24. Escribe las plantillas de WhatsApp de cada uno en mi tono y súbelas a aprobación. Pruébalos en modo prueba con mi número.
+2. Correo: conecta mi Gmail de soporte para que los correos entren a la bandeja y el agente responda en el mismo hilo. Si ya saqué sus llaves con la guía, te las paso; si no, guíame clic por clic.
+3. Chat web: instala la burbuja en mi tienda de Shopify.
+4. Mercado Libre: solo si ya tengo una app creada. Si no, sáltalo.
+5. Salud: déjala en verde y explícame qué mirar cada semana.
+
+Si un paso no aplica a mi negocio, sáltalo y dímelo. Al final actualiza docs/ESTADO.md.</pre></div>
+
+<div class="pr2">
+<div class="c"><header><div><h3>Tengo un problema</h3></div><button class="btn" type="button" data-copy="p4">Copiar</button></header>
+<pre id="p4">Tengo este problema en mi CRM: (lo que veo, con la hora y el cliente si aplica).
+Antes de cambiar nada: lee docs/ESTADO.md, revisa docs/PREGUNTAS_FRECUENTES.md y corre ./salud.
+Explícame la causa en simple y propón el arreglo. No cambies nada sin mi OK.
+Cuando esté resuelto, agrégalo a PREGUNTAS_FRECUENTES.md.</pre></div>
+<div class="c"><header><div><h3>Quiero un cambio</h3></div><button class="btn" type="button" data-copy="p5">Copiar</button></header>
+<pre id="p5">Quiero que mi CRM haga esto: (lo que quiero).
+Revisa PLANO.md. Si el cambio rompe una regla de oro o sube el gasto, dímelo con números antes.
+Hazlo en una rama, pruébalo, súbelo a GitHub con un mensaje claro y actualiza docs/ESTADO.md.</pre></div>
+<div class="c"><header><div><h3>Actualizar</h3></div><button class="btn" type="button" data-copy="p6">Copiar</button></header>
+<pre id="p6">Trae las mejoras nuevas de la plantilla del CRM E2E con ./actualizar.
+Antes, dime qué cambia. No toques mi conocimiento, mis flujos ni mis llaves.
+Después corre ./probar y ./salud.</pre></div>
+</div>
+</div>
+</section>
+
+<section id="dudas">
+<h2>Si algo falla, Claude lo resuelve contigo</h2>
+<p class="lead">Tu copia trae lo que Claude necesita para ayudarte. Con el prompt "Tengo un problema", Claude revisa estas tres cosas antes de tocar nada. Cuando se resuelve un problema nuevo, queda en la lista para la próxima vez.</p>
+<div class="capas3">
+<div class="c"><b>CLAUDE.md</b><span>Le dice a Claude cómo está hecho el CRM, qué no puede tocar y que te hable en simple.</span></div>
+<div class="c"><b>Preguntas frecuentes</b><span>Cada problema conocido con lo que se ve, por qué pasa y cómo se arregla.</span></div>
+<div class="c"><b>./salud</b><span>Un semáforo: mensajes entrantes, saldo de IA, relojes, envíos fallidos, turnos mudos y cuota de Supabase.</span></div>
+</div>
+<div class="faq" id="faq"></div>
+</section>
+
+<footer>
+<p>La plantilla: <a href="https://github.com/alexander-hub30/plantilla-crm-e2e">github.com/alexander-hub30/plantilla-crm-e2e</a>. Licencia de uso solo para alumnos de Modelo E2E.</p>
+<p>Precios: páginas de cada proveedor y catálogo de OpenRouter, consultados en diciembre de 2026. YCloud: <a href="https://www.ycloud.com/es/pricing">página de precios</a>. El costo de una respuesta y el tiempo de instalación se midieron en una instalación real el 17 de diciembre de 2026.</p>
+</footer>
+</main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const pasos=[
+['Camila le escribe a tu WhatsApp: "¿les queda la crema de 200 ml?". Por la coexistencia, también le llega a tu celular.',['n-wa']],
+['YCloud le avisa al motor en menos de un segundo (webhook). El motor contesta "recibido" al tiro para que YCloud no reintente.',['n-wa','lk-in','n-motor']],
+['Lo primero es guardar el mensaje. Si no se guarda al llegar, no hay forma de recuperarlo después.',['n-motor','lk-save','n-mem']],
+['El motor le pasa al cerebro la conversación, la ficha de Camila y el conocimiento de tu negocio.',['n-motor','lk-ia','n-cerebro','n-mem']],
+['El cerebro usa sus herramientas: pide precio y stock en vivo a Shopify y arma un link de carrito listo para pagar.',['n-cerebro','n-sh']],
+['El motor revisa la ventana de 24 horas, envía la respuesta por WhatsApp y la guarda.',['n-motor','lk-out','n-wa','n-mem']],
+['Tu equipo lo ve en la bandeja al instante. Si algo no le gusta, toma el control y la IA se calla en esa conversación.',['n-mem','lk-live','n-pan']],
+['Camila compra. 24 días después de la entrega, el reloj activa el flujo de recompra y le escribe solo.',['n-motor','n-reloj','n-mem','lk-out','n-wa']],
+['¿Quieres cambiar algo? Se lo pides a Claude: cambia el código, GitHub guarda la versión y se publica en el motor y las pantallas.',['n-git','n-motor','n-pan']]
+];
+let k=0,t=null;
+const org=$('org'),cap=$('cap'),num=$('num'),play=$('play');
+function ver(n){
+  k=(n+pasos.length)%pasos.length;
+  org.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
+  pasos[k][1].forEach(id=>$(id)?.classList.add('on'));
+  cap.textContent=pasos[k][0];
+  num.textContent='Paso '+(k+1)+' de '+pasos.length;
+}
+function parar(){clearInterval(t);t=null;play.textContent='Ver recorrido'}
+$('sig').addEventListener('click',()=>{parar();ver(k+1)});
+$('ant').addEventListener('click',()=>{parar();ver(k-1)});
+play.addEventListener('click',()=>{
+  if(t){parar();return}
+  if(k===pasos.length-1)ver(0);
+  play.textContent='Pausar';
+  t=setInterval(()=>{if(k>=pasos.length-1){parar();return}ver(k+1)},3400);
+});
+org.parentElement.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){parar();ver(k+1)}if(e.key==='ArrowLeft'){parar();ver(k-1)}});
+ver(0);
+
+const piezas=[
+['var(--or)','Canales','YCloud · Gmail · chat web · Mercado Libre','Reciben y envían los mensajes. Con coexistencia, tu número sigue funcionando en la app WhatsApp Business del celular.','YCloud gratis, más los mensajes de Meta a costo. Planes pagados desde US$39 al mes.','Cada mensaje se guarda apenas llega: YCloud no deja leer los entrantes después, y lo que no se guarda se pierde.'],
+['var(--pu)','Cerebro','OpenRouter → Claude Haiku 5.5','Una cuenta y un saldo para cualquier modelo. Se cambia de modelo con una variable. Haiku 5.5 viene por defecto y está probado atendiendo ventas reales; Sonnet 5.5 si tu negocio necesita más criterio.','Prepago. Haiku 5.5: US$0,10 de entrada y US$0,50 de salida por millón de tokens. Una respuesta medida costó US$0,0003.','Sin saldo el agente queda mudo sin avisar. El semáforo de salud mira tu saldo y el tope de tu llave, y se pone en rojo antes.'],
+['var(--gr)','Motor','Supabase Edge Functions + pg_cron','Recibe los avisos de cada canal, llama al cerebro, envía por un solo punto y mueve los flujos con relojes.','Incluido en Supabase.','Los relojes viven en Supabase y no en Vercel: en el plan gratis de Vercel, un reloj más seguido que diario frena las publicaciones sin avisar.'],
+['var(--gr)','Memoria','Supabase Postgres','13 tablas: contactos, conversaciones, mensajes, pedidos, carritos, flujos, conocimiento y el registro de cada respuesta de la IA con su costo.','Gratis para aprender. Pro, US$25 al mes, antes de conectar tu número real.','En el plan gratis, si pasas la cuota, Supabase corta el servicio mientras el panel sigue abriendo normal. Por eso: Pro antes del número real, y el semáforo vigila la cuota.'],
+['var(--wh)','Pantallas','Vercel','La página que usa tu equipo para atender, también desde el celular. Son archivos estáticos: casi no gastan.','Gratis para probar. Pro, US$20 al mes, porque el plan gratis de Vercel es para uso personal.','El agente no vive en Vercel: si una publicación de las pantallas falla, el agente sigue respondiendo igual.'],
+['var(--bl)','Código','GitHub + Claude Code','GitHub no ejecuta nada: es la caja fuerte con historial. Claude cambia el código, GitHub guarda cada versión, y con ./actualizar te llegan las mejoras de la plantilla.','GitHub gratis. Claude Pro, US$20 al mes, para usar Claude Code.','Si un cambio rompe algo, se vuelve a la versión anterior con una frase: "revierte el último cambio".']
+];
+$('pzs').innerHTML=piezas.map(p=>`<article class="c pz" style="--c:${p[0]}"><header><i></i><div><h3>${esc(p[1])}</h3><div class="svc">${esc(p[2])}</div></div></header><p>${esc(p[3])}</p><dl><div><dt>Costo</dt><dd>${esc(p[4])}</dd></div><div><dt>Ya viene resuelto</dt><dd>${esc(p[5])}</dd></div></dl></article>`).join('');
+
+const copia=[
+['Acepta la invitación','La plantilla es privada. Te llega un correo de GitHub al correo que nos diste: aprieta Accept invitation.'],
+['Use this template','En la página de la plantilla: Use this template → Create a new repository. Márcala como privada (fotos abajo).'],
+['Ábrela con Claude Code','Abre Claude Code en una carpeta vacía y pega el Prompt 1: Claude conecta tu GitHub y baja tu copia.'],
+['Llaves e instalación','En la clase 1 juntas tus llaves, con el paso a paso de más abajo. En la clase 2, ./instalar deja todo funcionando en alrededor de un minuto.']
+];
+$('pasos').innerHTML=copia.map(p=>`<li><b>${esc(p[0])}</b><span>${esc(p[1])}</span></li>`).join('');
+
+const acc=[
+['Claude Pro','Usar Claude Code: instala y mantiene el CRM','US$20 al mes','US$20 al mes'],
+['GitHub','Guardar el código y sus versiones','Gratis','Gratis'],
+['Supabase','Motor y memoria','Gratis','Pro, US$25 al mes'],
+['Vercel','Las pantallas','Gratis','Pro, US$20 al mes'],
+['OpenRouter','El cerebro','US$10 de saldo','Según uso'],
+['YCloud','WhatsApp con coexistencia','Gratis + mensajes de Meta','Gratis o desde US$39 al mes'],
+['Shopify','Pedidos, productos y carritos','La que ya tienes','La que ya tienes']
+];
+$('acc').innerHTML=acc.map(r=>'<tr>'+r.map(v=>`<td>${esc(v)}</td>`).join('')+'</tr>').join('');
+
+const tl=(id,rows)=>{$(id).innerHTML=rows.map(r=>`<div class="r"><span class="m">${r[0]}–${r[1]}</span><div><h3>${esc(r[2])}</h3><p>${esc(r[3])}</p></div><u><i style="left:${r[0]/60*100}%;width:${(r[1]-r[0])/60*100}%"></i></u></div>`).join('')};
+tl('c1',[
+[0,6,'El mapa','Las seis piezas y la llave que pide cada una. Las llaves son contraseñas: van en .env.local y nunca a GitHub.'],
+[6,12,'Tu copia y el Prompt 1','Aceptas la invitación, haces tu copia privada, abres Claude Code y pegas el Prompt 1.'],
+[12,20,'Supabase','Proyecto nuevo, contraseña de la base de datos y el código del proyecto.'],
+[20,24,'Vercel','Cuenta y conexión desde Claude. Sin add-ons.'],
+[24,30,'OpenRouter','US$10 de saldo con recarga automática y tu llave de IA.'],
+[30,42,'YCloud','Tu número con coexistencia, saldo para Meta y la llave.'],
+[42,54,'Shopify','La app CRM en el Dev Dashboard, sus permisos y sus dos llaves.'],
+[54,60,'La revisión','Claude muestra qué llaves están y cuáles faltan, sin mostrar ninguna.']
+]);
+tl('c2',[
+[0,5,'Repaso','Claude revisa que estén todas las llaves.'],
+[5,15,'Prompt 2: ./instalar','Tarda alrededor de un minuto. Después ./probar simula clientes y dice cuánto costó.'],
+[15,25,'El primer mensaje','Le escribes a tu número desde el celular y ves responder a la IA en vivo.'],
+[25,35,'La bandeja','Tomar el control, devolverlo a la IA y mirar la ficha del cliente.'],
+[35,50,'Tu negocio en el agente','Claude te hace preguntas y escribe el conocimiento. Se prueba de nuevo.'],
+[50,60,'Shopify conectado','Pedidos y carritos entran solos; el agente busca productos y arma carritos.']
+]);
+tl('c3',[
+[0,5,'Repaso y salud','El semáforo en verde antes de empezar.'],
+[5,25,'Flujos','Bienvenida, carrito, postventa día 3 y recompra día 24. Plantillas a aprobación y modo prueba.'],
+[25,38,'Correo','Tu Gmail de soporte en la bandeja, con respuestas en el mismo hilo. Las llaves: tarjeta Gmail en Tus llaves.'],
+[38,46,'Chat web y Mercado Libre','La burbuja en tu tienda. Mercado Libre solo si ya tienes una app.'],
+[46,60,'Vivir con tu CRM','Salud, costos, pedir cambios, resolver dudas solo y actualizar desde la plantilla.']
+]);
+
+const faq=[
+['El agente no responde','Casi siempre es el saldo de OpenRouter en cero o la IA apagada en esa conversación porque derivó a una persona. ./salud lo muestra.'],
+['Los mensajes no llegan a la bandeja','El webhook de YCloud no está (./instalar lo crea de nuevo), o Supabase cortó el proyecto por cuota: el panel abre igual, pero la API responde 402.'],
+['No puedo escribirle a un cliente','Pasadas 24 horas desde su último mensaje, Meta solo deja enviar plantillas aprobadas.'],
+['El agente inventa precios','Hay precios escritos en el conocimiento. Se sacan: el precio y el stock salen de Shopify.'],
+['Los pedidos no entran','Faltan permisos en la app de Shopify. Al cambiarlos hay que volver a autorizarla en la tienda.'],
+['Gmail se desconecta cada 7 días','La app de Google quedó en modo prueba. Hay que publicarla.'],
+['No puedo crear la app de Mercado Libre','Desde el 17 de noviembre de 2026 no se crean apps nuevas desde el DevCenter. El módulo es para quien ya tiene una.'],
+['Un cambio rompió algo','"Revierte el último cambio": GitHub guarda cada versión.'],
+['Se me escapó una llave','Bórrala en la cuenta donde la creaste, crea otra y pégasela a Claude. La vieja deja de servir al tiro.']
+];
+$('faq').innerHTML=faq.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+  const pre=$(b.dataset.copy),txt=pre.textContent;
+  const ok=()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1800)};
+  const no=()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: copia con el teclado'};
+  try{navigator.clipboard.writeText(txt).then(ok,no)}catch(e){no()}
+}));
+
+const dz=document.createElement('dialog');dz.className='zoom';dz.innerHTML='<img alt="">';document.body.appendChild(dz);
+dz.addEventListener('click',()=>dz.close());
+document.querySelectorAll('.fotos img').forEach(im=>im.addEventListener('click',()=>{const z=dz.querySelector('img');z.src=im.src;z.alt=im.alt;dz.showModal()}));
+
+const links=[...document.querySelectorAll('.side a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id?'true':'false'))}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

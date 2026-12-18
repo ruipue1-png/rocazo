@@ -1,0 +1,17 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Configuración mínima del CRM E2E. Lo demás usa los valores por defecto de Supabase.
+  "project_id": "crm-e2e",
+  // Ninguna función usa el candado de Supabase: cada una trae el suyo
+  // (firma de YCloud, firma de Shopify, sesión del equipo o la clave interna del reloj).
+  "functions": {
+    "whatsapp": { "verify_jwt": false },
+    "shopify": { "verify_jwt": false },
+    "reloj": { "verify_jwt": false },
+    "acciones": { "verify_jwt": false },
+    "correo": { "verify_jwt": false },
+    "chat-web": { "verify_jwt": false },
+    "meli": { "verify_jwt": false },
+    "salud": { "verify_jwt": false }
+  }
+}

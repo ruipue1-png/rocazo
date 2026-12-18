@@ -1,0 +1,11 @@
+# Llaves: nunca a GitHub (regla 13)
+.env.local
+.env*.local
+supabase/.temp/
+supabase/functions/.env
+# Lo genera el instalador
+pantallas/config.js
+.instalacion.json
+.vercel/
+node_modules/
+.DS_Store

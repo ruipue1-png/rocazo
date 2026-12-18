@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# En Windows: npm run salud
+exec node "$(dirname "$0")/scripts/salud.mjs" "$@"
